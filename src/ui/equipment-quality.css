@@ -1,0 +1,34 @@
+[data-rarity="common"] { --equipment-ink: #d3d8d2; --equipment-line: #6b746d; --equipment-fill: #303733; }
+[data-rarity="fine"] { --equipment-ink: #9fddb0; --equipment-line: #58876b; --equipment-fill: #243e30; }
+[data-rarity="rare"] { --equipment-ink: #a6d3f6; --equipment-line: #537fa4; --equipment-fill: #23394b; }
+[data-rarity="epic"] { --equipment-ink: #d9b7ed; --equipment-line: #8964a2; --equipment-fill: #392c46; }
+[data-rarity="legendary"] { --equipment-ink: #f0cd82; --equipment-line: #a18143; --equipment-fill: #413725; }
+
+.equipment-quality {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--equipment-ink);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.equipment-stars { font-size: .86em; letter-spacing: -.03em; }
+.equipment-name { color: var(--equipment-ink, inherit); }
+.equipment-loot-card[data-rarity], .equipment-inventory-card[data-rarity] { border-color: var(--equipment-line); }
+.equip-title-details { display: grid; gap: 2px; min-width: 0; }
+.equip-title-details .equipment-name { overflow-wrap: anywhere; }
+.item-stats .item-stat-primary { color: var(--equipment-ink); font-weight: 650; }
+.item-stat-label { margin-top: 5px; color: var(--muted); font-size: 11px; }
+.equipment-migration {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 12px;
+  margin-bottom: 13px;
+  border-color: #6c694b;
+  font-size: 13px;
+}
+.equipment-migration p { margin-top: 3px; }

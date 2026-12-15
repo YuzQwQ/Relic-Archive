@@ -1,0 +1,110 @@
+.hunt-mechanics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hunt-mechanic {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.hunt-mechanic > svg {
+  flex-shrink: 0;
+  color: var(--green);
+}
+
+.hunt-mechanic[data-active="true"] {
+  color: var(--primary);
+  background: #2d2b21;
+  border-color: #655937;
+}
+
+.hunt-mechanic[data-active="true"] > svg { color: var(--gold); }
+
+.hunt-mechanic-warning[data-active="true"],
+.skill-card[data-hunt-marked="true"] {
+  color: var(--danger);
+  background: #36271e;
+  border-color: #a66c4d;
+}
+
+.hunt-mechanic-warning[data-active="true"] > svg { color: var(--danger); }
+
+.hunt-mechanic.tide-opening[data-active="true"] {
+  background: #112f31;
+  border-color: #478780;
+  color: #b1f2d4;
+}
+.hunt-mechanic.tide-opening .hunt-countdown { background: #205353; color: #ddffed; }
+
+.hunt-countdown {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #573525;
+  color: #f6c3a5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hunt-mark-cast { margin-inline-start: auto; }
+
+.hunt-aim,
+.hunt-claim {
+  display: grid;
+  gap: 9px;
+  justify-items: stretch;
+}
+
+.hunt-aim {
+  margin-top: 9px;
+  padding: 10px;
+  border: 1px solid #78663d;
+  border-radius: 8px;
+  background: #26281d;
+}
+
+.hunt-aim h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.hunt-aim > button,
+.hunt-claim > button { justify-self: start; }
+
+.hunt-aim-targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(124px, 100%), 1fr));
+  gap: 6px;
+}
+
+.hunt-aim-target {
+  display: grid;
+  justify-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 9px;
+  text-align: left;
+  white-space: normal;
+}
+
+.hunt-aim-target > span,
+.hunt-aim-hint { color: var(--muted); font-size: 11px; }
+
+.hunt-aim-hint { margin-top: 7px; }
+
+.skill-card[aria-expanded="true"] { border-color: var(--gold); }

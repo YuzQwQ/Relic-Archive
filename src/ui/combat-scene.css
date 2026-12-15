@@ -1,0 +1,497 @@
+.combat-scene {
+  --bronze: #967b50;
+  --rim: #dfbd7e;
+  --ink: #0b181f;
+  --gutter: clamp(12px, 1.5vw, 24px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  padding: var(--gutter);
+  background: #070f16;
+}
+.combat-backdrop, .combat-scene::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.combat-backdrop { z-index: -2; object-fit: cover; opacity: .6; }
+.combat-scene::before {
+  content: "";
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 36%, transparent, #020a11ad 80%), linear-gradient(transparent 60%, #030b11);
+}
+.combat-stage {
+  --hud-height: 235px;
+  container-type: inline-size;
+  width: min(100%, clamp(720px, (100dvh - var(--hud-height)) * 24 / 11, 1660px));
+  margin-block: auto;
+}
+.combat-stage:has(.combat-warnings) { --hud-height: 302px; }
+.combat-stage[data-manual-aim="true"] { --hud-height: 356px; }
+.combat-hud {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  text-shadow: 0 2px 3px #000;
+}
+.combat-title, .combat-controls, .combat-speeds, .combat-control, .combat-time {
+  display: flex;
+  align-items: center;
+}
+.combat-title { gap: 14px; }
+.combat-title h1 { font-size: clamp(20px, 2vw, 28px); }
+.combat-title h1 span { font-family: Georgia, serif; color: var(--gold); }
+.combat-title small { color: var(--rim); font-size: 12px; }
+.combat-time {
+  justify-content: center;
+  position: relative;
+  gap: 9px;
+  padding: 5px 18px 8px;
+  color: var(--gold);
+  background: linear-gradient(transparent, #020810b8);
+  font: bold 26px/1.1 Consolas, monospace;
+}
+.combat-time[data-urgent="true"] { color: #ff947f; }
+.combat-time span {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+.combat-controls { justify-content: end; flex-wrap: wrap; gap: 8px; }
+.combat-control {
+  justify-content: center;
+  min-width: 38px;
+  min-height: 36px;
+  padding: 0 7px;
+  border: 1px solid var(--bronze);
+  background: linear-gradient(#24373d, #0c1c23);
+  box-shadow: inset 0 0 0 2px #08151a, 0 2px 0 #050a0f;
+  color: #f7eaca;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.combat-control:hover, .combat-control:focus-visible { border-color: var(--gold); color: #fff; }
+.combat-control[aria-pressed="true"] {
+  color: #39230b;
+  border-color: #ffe2a1;
+  background: linear-gradient(#ffe3a3, #cb8840);
+  box-shadow: inset 0 0 0 2px #935b2c, 0 2px 0 #050a0f;
+}
+.combat-auto { gap: 7px; white-space: nowrap; color: #bac4c6; }
+.combat-auto input {
+  appearance: none;
+  margin: 0 0 0 3px;
+  width: 10px;
+  height: 10px;
+  cursor: pointer;
+  transform: rotate(45deg);
+  border: 1px solid currentColor;
+  box-shadow: inset 0 0 0 2px #112022;
+}
+.combat-auto:has(:checked) { color: var(--gold); border-color: var(--rim); }
+.combat-auto input:checked { background: var(--gold); }
+.combat-stage .game-view {
+  border: 2px solid var(--bronze);
+  border-radius: 0;
+  box-shadow: 0 0 0 2px #040b0d, 0 9px 24px #03090eb3;
+}
+.combat-stage .game-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 3px solid var(--gold);
+  mask: linear-gradient(black 0 0) top left, linear-gradient(black 0 0) top right,
+        linear-gradient(black 0 0) bottom left, linear-gradient(black 0 0) bottom right;
+  mask-size: 20px 20px;
+  mask-repeat: no-repeat;
+}
+.combat-resume {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffe4a6;
+  background: linear-gradient(transparent 36%, #041217ea 45% 55%, transparent 64%), #040c1150;
+  font-size: clamp(15px, 2vw, 24px);
+  letter-spacing: .12em;
+  text-shadow: 0 2px #090c0e;
+}
+.combat-stage .hunt-mechanics { margin: 10px 0 0; }
+.combat-stage .hunt-mechanic, .combat-stage .hunt-aim { border-radius: 0; }
+.combat-stage .hunt-aim { background: var(--ink); }
+.combat-stage .hunt-aim-hint { color: #ced6d3; text-align: center; }
+.combat-stage .hunt-aim-target { display: grid; justify-items: center; gap: 2px; white-space: normal; }
+.combat-stage .hunt-aim-target > span { white-space: nowrap; }
+.combat-stage .hunt-aim-targets[data-friendly="true"] {
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.combat-stage .hunt-aim-targets[data-friendly="true"] .hunt-aim-target { padding-inline: 1px; }
+.combat-stage .hunt-aim-targets[data-friendly="true"] .hunt-aim-target:enabled > span { color: var(--green); }
+.combat-stage .hunt-aim-target:enabled:hover { border-color: var(--gold); }
+@container (min-width: 630px) {
+  .combat-stage .hunt-aim { grid-template-columns: auto 1fr auto; align-items: center; padding: 6px 10px; }
+  .combat-stage .hunt-aim > div:first-child { flex-direction: column; gap: 2px; }
+  .combat-stage .hunt-aim-targets { grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); }
+  .combat-stage .hunt-aim-target { justify-content: center; padding: 5px; }
+  .combat-stage .hunt-aim-hint { min-height: 34px; }
+}
+.combat-warnings { min-height: 48px; display: grid; }
+
+/* A charged skill is also the action button. Keep its energy and health visible throughout combat. */
+.combat-stage .skill-strip {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, .75vw, 12px);
+  margin-top: 14px;
+}
+.combat-stage .skill-card {
+  flex: 1 1 20%;
+  max-width: 300px;
+  position: relative;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 10px;
+  gap: 8px;
+  background: radial-gradient(ellipse at 25% 42%, #2b4548, transparent 64%), linear-gradient(#182a31, #0b171d);
+  border: 1px solid var(--bronze);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px #09141a, inset 0 3px #776849, 0 3px #040b0d;
+}
+.combat-stage .skill-card:disabled { color: #f7f0db; }
+.combat-stage .skill-card[data-defeated="true"] { filter: grayscale(1); opacity: .55; }
+.combat-stage .skill-card:enabled {
+  color: #fff1c3;
+  border-color: #ffe9a2;
+  background: radial-gradient(at 25% 35%, #916126, transparent 68%), linear-gradient(#65491b, #25221d);
+  box-shadow: 0 0 14px #f4b94e88, inset 0 0 0 2px #74411d, inset 0 3px #ffcc72;
+}
+.combat-stage .skill-card:enabled:is(:hover, [aria-expanded="true"]) { transform: translateY(-4px); filter: brightness(1.2); }
+.combat-stage .skill-card[data-hunt-marked="true"] { border-color: #fc9674; background: #552d29; }
+.skill-owner { display: flex; gap: clamp(4px, .8vw, 12px); align-items: center; }
+.skill-owner .character-sprite {
+  flex: none;
+  width: clamp(42px, 4.3vw, 66px);
+  height: clamp(42px, 4.3vw, 66px);
+  filter: drop-shadow(0 3px 0 #071214c4);
+}
+.skill-card .skill-owner strong { font-size: clamp(13px, 1.05vw, 16px); }
+.skill-name { display: flex; gap: 4px; align-items: center; color: #d2dccf; font-size: 12px; margin-top: 4px; }
+.skill-name img { width: 18px; height: 18px; }
+.skill-card:enabled .skill-name, .skill-card:enabled kbd { color: #ffe099; }
+.skill-card kbd {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  padding: 1px 5px;
+  color: #b8c7bc;
+  border: 1px solid #b8c7bc70;
+  font: bold 11px/1.2 Consolas, monospace;
+}
+.skill-gauges { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 7px; }
+.skill-gauges span { grid-area: 1/2/3; display: flex; align-items: center; gap: 2px; color: #ffd98f; font-variant-numeric: tabular-nums; }
+.skill-gauges progress {
+  --meter: linear-gradient(#ffe898 35%, #eca643 35%);
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: #050e16;
+  box-shadow: 0 0 0 1px #020c12;
+}
+.skill-gauges .skill-hp { --meter: linear-gradient(#adfcc0 35%, #61c69b 35%); }
+.skill-gauges progress::-webkit-progress-bar { background: transparent; }
+.skill-gauges progress::-webkit-progress-value { background: var(--meter); }
+.skill-gauges progress::-moz-progress-bar { background: var(--meter); }
+.skill-effects { display: flex; flex-wrap: wrap; gap: 2px 5px; overflow-wrap: anywhere; }
+.skill-effects > span { gap: 3px; }
+.skill-effects:empty { display: none; }
+.skill-bell, .skill-flag { display: inline-flex; align-items: center; white-space: nowrap; }
+.skill-bell { color: var(--muted); }
+.skill-bell[data-ready="true"] { color: #9bf4d1; }
+.skill-flag { color: var(--gold); font-variant-numeric: tabular-nums; }
+.skill-flag .flag-abbr { display: none; }
+.skill-flag time { color: #ffedc7; }
+
+/* Native popovers support light dismissal and Escape without pausing the battle. */
+.combat-report, .loot-detail {
+  position: fixed;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid var(--bronze);
+  color: var(--primary);
+  background: var(--ink);
+  box-shadow: 0 0 0 2px #030a0e, 0 14px 48px #01070eb8;
+}
+.combat-report { inset: 12px 12px auto auto; margin: 0; width: 312px; padding: 10px; }
+.combat-report:has(details[open]) { width: 610px; }
+.combat-report > button, .loot-detail > button { position: absolute; top: 10px; right: 10px; min-width: 30px; min-height: 30px; padding: 0; }
+.combat-report .battle-stats { border: 0; padding: 6px; background: transparent; }
+.combat-report .battle-stats-header { padding-right: 36px; }
+.combat-report .battle-stats-switcher { margin-top: 16px; }
+.combat-report .battle-details { background: none; padding: 10px 6px 4px; border: 0; border-top: 1px solid var(--bronze); border-radius: 0; }
+.combat-report .stats-table { min-width: 510px; }
+
+/* The same battlefield becomes the backdrop for the party and the spoils. */
+.combat-outcome { --banner: #ffdd8f; }
+.combat-outcome[data-victory="false"] { --banner: #ffb397; }
+.combat-outcome .combat-backdrop { opacity: .78; }
+.combat-tally { width: min(100%, 860px); margin-block: auto; }
+.result-title { text-align: center; color: var(--banner); text-shadow: 0 2px 4px #060d0e, 0 0 12px #060d0e; }
+.result-title > div:first-child { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.result-title > div:first-child::before, .result-title > div:first-child::after {
+  content: "";
+  width: clamp(76px, 16vw, 210px);
+  height: 8px;
+  background: linear-gradient(90deg, transparent, var(--banner));
+  clip-path: polygon(0 40%, calc(100% - 8px) 40%, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, calc(100% - 8px) 60%, 0 60%);
+}
+.result-title > div:first-child::after { transform: scaleX(-1); }
+.result-title h1 {
+  margin: 8px 0 12px;
+  padding-left: .2em;
+  letter-spacing: .2em;
+  color: var(--banner);
+  font-size: clamp(36px, 7dvh, 74px);
+  text-shadow: 0 3px #744622, 0 5px #160e0a, 0 0 32px #ffb64475;
+}
+.result-title p { color: #fff4d7; font-size: 14px; line-height: 1.6; }
+.result-title p + p { margin: 6px auto 0; max-width: 42em; }
+.result-party { display: flex; gap: 2%; justify-content: center; margin: 16px auto 0; }
+.result-party img { width: min(17%, 100px); height: clamp(58px, 11dvh, 110px); filter: drop-shadow(0 3px 2px #0009); }
+.result-party [data-defeated="true"] { filter: grayscale(1); opacity: .5; }
+.result-treasure, .result-report {
+  background: linear-gradient(#14272bec, #09191ff5);
+  padding: 18px 24px;
+  border: 1px solid var(--bronze);
+  box-shadow: inset 0 0 0 2px #081418, 0 5px 12px #030b0e88;
+}
+.result-treasure { border-top: 2px solid var(--rim); text-align: center; }
+.result-treasure .section-heading { margin-bottom: 8px; }
+.result-treasure .hunt-claim { margin: 0 auto; max-width: 380px; }
+.result-treasure .hunt-claim > button { justify-self: center; }
+.victory-resources, .victory-loot { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: center; }
+.victory-resources span { display: flex; gap: 5px; align-items: center; color: var(--gold); font-weight: 600; font-size: 13px; }
+.victory-loot { gap: 10px; align-items: stretch; margin-top: 14px; }
+.loot-piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+  width: 112px;
+  height: 100%;
+  padding: 8px 5px;
+  font-size: 12px;
+  color: var(--equipment-ink);
+  border: 1px solid var(--equipment-line);
+  background: radial-gradient(ellipse at top, var(--equipment-fill) 15%, #08161a 95%);
+  box-shadow: inset 0 -3px var(--equipment-line);
+}
+.loot-piece > :first-child { width: 52px; height: 52px; margin: auto; }
+.loot-piece:hover, .loot-piece:focus-visible { border-color: var(--gold); transform: translateY(-3px); }
+.loot-detail { width: 350px; padding: 20px; border-color: var(--equipment-line); text-align: left; }
+.loot-detail::backdrop { background: #020a1091; }
+.loot-detail .equip-title img { width: 48px; height: 48px; }
+.loot-detail .equipment-detail-card { padding: 0; }
+.result-report { margin-top: 9px; padding-block: 12px; }
+.result-report summary { display: flex; gap: 8px; align-items: center; color: var(--gold); font-size: 14px; cursor: pointer; }
+.result-report summary span { color: var(--muted); font-size: 12px; margin-left: auto; }
+.result-report[open] summary svg:last-child { transform: rotate(180deg); }
+.result-report .stats-table { min-width: 360px; margin-top: 10px; }
+.combat-tally .results-actions { justify-content: center; gap: 10px; }
+.combat-tally .results-actions .btn { min-height: 44px; min-width: 144px; font-size: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .result-title h1, .result-party img { animation: combat-rise .34s ease-out backwards; }
+  .combat-stage .skill-card:enabled { animation: combat-ready .9s ease-in-out infinite alternate; }
+  .loot-piece, .combat-stage .skill-card { transition: transform .15s; }
+}
+@keyframes combat-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes combat-ready { to { box-shadow: 0 0 18px #f4b94e66, inset 0 0 0 2px #ffcf7a, inset 0 0 18px #ffc6536b; } }
+
+@container (max-width: 1040px) {
+  .combat-stage .skill-card { padding: 8px; gap: 6px; }
+  .skill-owner { gap: 5px; }
+  .skill-owner .character-sprite { width: 42px; height: 42px; }
+  .skill-name { font-size: 11px; }
+  .skill-name img { width: 14px; height: 14px; }
+  .skill-card kbd { display: none; }
+  .combat-controls { gap: 5px; }
+  .combat-control { min-width: 34px; }
+}
+@container (max-width: 820px) {
+  .combat-hud { grid-template-columns: auto auto 1fr; }
+  .combat-title { gap: 8px; }
+  .combat-time { padding: 6px 8px; font-size: 20px; }
+  .skill-owner { flex-direction: column; text-align: center; }
+  .skill-name { justify-content: center; }
+  .skill-gauges { grid-template-columns: minmax(0, 1fr); }
+  .skill-gauges span { grid-area: auto; justify-content: center; }
+  .skill-effects { justify-content: center; text-align: center; }
+  .skill-flag > span, .skill-flag > svg { display: none; }
+  .skill-flag .flag-abbr { display: inline; }
+  .skill-effects .skill-flag { gap: 1px; }
+  .skill-flag time { margin-left: 2px; }
+}
+@media (min-width: 651px) and (max-height: 750px) {
+  @container (max-width: 820px) {
+    .combat-stage[data-manual-aim="true"] .skill-card { gap: 3px; padding-block: 5px; }
+    .combat-stage[data-manual-aim="true"] .skill-strip { margin-top: 8px; }
+    .combat-stage[data-manual-aim="true"] .skill-owner { flex-direction: row; text-align: left; }
+    .combat-stage[data-manual-aim="true"] .skill-name { justify-content: start; }
+    .combat-stage[data-manual-aim="true"] .skill-gauges { grid-template-columns: minmax(0, 1fr) auto; }
+    .combat-stage[data-manual-aim="true"] .skill-gauges span { grid-area: 1/2/3; }
+  }
+}
+@media (max-width: 650px) {
+  .combat-scene { --gutter: 9px; }
+  .combat-hud { grid-template-columns: 1fr auto; padding-bottom: 10px; }
+  .combat-controls { grid-column: 1 / -1; justify-content: space-between; gap: 4px; }
+  .combat-control { min-width: 32px; padding: 0 5px; }
+  /* Trim only the unused margins outside both 3 × 3 formations. */
+  .combat-stage .game-view canvas { width: 118%; margin-inline: -9%; }
+  .combat-stage .skill-strip { gap: 4px; margin-top: 10px; }
+  .combat-stage .hunt-aim { grid-template-columns: 1fr auto auto; align-items: center; padding: 5px; gap: 4px; }
+  .combat-stage .hunt-aim > div:first-child { display: contents; }
+  .combat-stage .hunt-aim h2 { font-size: 11px; }
+  .combat-stage .hunt-aim .btn { padding: 5px; font-size: 11px; }
+  .combat-stage .hunt-aim-targets { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .combat-stage .hunt-aim-target { justify-content: center; }
+  .combat-stage .skill-card { padding: 7px 4px; }
+  .skill-owner .character-sprite { width: min(13vw, 58px); height: min(13vw, 58px); }
+  .skill-card .skill-owner strong { font-size: 12px; }
+  .skill-name img, .skill-gauges span svg { display: none; }
+  .skill-name { font-size: 10px; }
+  .skill-gauges span, .skill-effects { font-size: 10px; }
+  .skill-bell svg { display: none; }
+  .result-treasure, .result-report { padding: 12px; }
+  .result-title p { font-size: 12px; }
+  .victory-resources { gap: 5px 12px; }
+  .victory-resources span { font-size: 12px; }
+  .victory-loot { gap: 6px; }
+  .loot-piece { width: clamp(84px, 25vw, 104px); font-size: 11px; }
+  .loot-piece > :first-child { width: 40px; height: 40px; }
+  .combat-tally .results-actions .btn { min-width: 0; flex: 1 1 auto; padding-inline: 8px; }
+}
+@media (max-width: 520px) and (min-height: 660px) {
+  .combat-stage[data-manual-aim="false"] .skill-strip { flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .combat-stage[data-manual-aim="false"] .skill-card { flex: 0 0 calc((100% - 16px) / 3); padding: 8px; }
+  .combat-stage[data-manual-aim="false"] .skill-owner strong { font-size: 14px; }
+  .combat-stage[data-manual-aim="false"] .skill-name { font-size: 12px; }
+  .combat-stage[data-manual-aim="false"] .skill-name img { display: block; }
+}
+@media (max-width: 650px) and (max-height: 740px) {
+  .combat-stage .hunt-mechanics { margin-top: 6px; gap: 4px; }
+  .combat-stage .hunt-mechanic { padding: 4px 6px; gap: 3px 6px; font-size: 11px; }
+  .combat-stage .hunt-aim .btn { padding: 3px; }
+}
+@media (max-width: 360px) {
+  .combat-stage .skill-card { padding-inline: 2px; }
+  .skill-effects .skill-flag { gap: 0; }
+}
+@media (min-width: 651px) and (max-height: 530px) {
+  .combat-scene { --gutter: 6px; }
+  .combat-stage { width: min(100%, (100dvh - 63px) * 24 / 11 + 190px); }
+  .combat-stage[data-manual-aim="true"] { width: min(100%, (100dvh - 117px) * 24 / 11 + 190px); }
+  .combat-hud { padding-bottom: 7px; }
+  .combat-stage .battle-field { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 6px; align-items: center; }
+  .combat-stage .battle-field > * { grid-column: 1 / -1; }
+  .combat-stage .battle-field .game-view { grid-area: 1 / 1; }
+  .combat-stage .battle-field:has(.hunt-aim) .game-view {
+    justify-self: center;
+    width: min(100%, (100dvh - 214px) * 24 / 11);
+  }
+  .combat-stage .battle-field .skill-strip { flex-direction: column; grid-area: 1 / 2; gap: 4px; margin-top: 0; }
+  .combat-stage .battle-field:has(.hunt-aim) .skill-strip { grid-row: 1 / 3; }
+  .combat-stage .battle-field .hunt-aim {
+    grid-area: 2 / 1;
+    grid-template-columns: 1fr auto auto;
+    align-self: end;
+    gap: 4px;
+    padding: 3px 5px;
+    margin: 0;
+  }
+  .combat-stage .hunt-aim > div:first-child { display: contents; }
+  .combat-stage .hunt-aim .btn { padding-block: 3px; font-size: 11px; }
+  .combat-stage .hunt-mechanics { margin-top: 0; }
+  .combat-stage .hunt-mechanic { padding: 3px 6px; }
+  .combat-stage .hunt-aim-hint { min-height: 0; margin-top: 0; }
+  /* One row keeps the back of the formation visible even with six tower enemies. */
+  .combat-stage .hunt-aim-targets {
+    grid-area: 2 / 1 / 3 / -1;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .combat-stage .hunt-aim-target { padding-inline: 1px; font-size: 11px; }
+  .combat-stage .hunt-aim-target > span { font-size: 10px; }
+  .combat-stage .hunt-aim-targets[data-friendly="true"] strong { font-size: 11px; }
+  .combat-stage .skill-card { flex: none; padding: 4px 6px; gap: 3px; }
+  .combat-stage[data-manual-aim="true"] .skill-card { padding-block: 2px; }
+  .skill-owner { flex-direction: row; }
+  .skill-owner > span { display: flex; align-items: center; gap: 6px; }
+  .skill-owner .character-sprite { width: clamp(23px, 7dvh, 28px); height: clamp(23px, 7dvh, 28px); }
+  .skill-card:has(.skill-effects:not(:empty)) kbd,
+  .skill-bell svg, .skill-flag > span, .skill-flag > svg { display: none; }
+  .skill-flag .flag-abbr { display: inline; }
+  .skill-effects {
+    position: absolute;
+    top: 2px;
+    right: 5px;
+    display: grid;
+    justify-items: end;
+    max-width: 60px;
+    max-height: 24px;
+    gap: 0;
+    overflow: hidden;
+    font: 10px/12px "Microsoft YaHei UI", sans-serif;
+  }
+  .skill-effects > span { gap: 1px; white-space: nowrap; }
+  .skill-effects .inline svg { display: none; }
+  .skill-card:has(.skill-effects:not(:empty)) .skill-name { font-size: 10px; }
+  .skill-name { margin-top: 0; }
+  .skill-name img { display: none; }
+  .skill-gauges { grid-template-columns: minmax(0, 1fr) auto; }
+  .skill-gauges span { grid-area: 1/2/3; }
+  .combat-outcome[data-tower="true"] .result-title > div:first-child { display: none; }
+  .combat-outcome[data-tower="true"] .result-title h1 { font-size: 30px; margin: 2px 0 6px; }
+  .combat-outcome[data-tower="true"] .result-title p { font-size: 12px; }
+  .combat-outcome[data-tower="true"] .result-party { margin-top: 5px; }
+  .combat-outcome[data-tower="true"] .result-party img { height: 42px; }
+  .combat-outcome[data-tower="true"] .result-treasure {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 12px;
+  }
+  .combat-outcome[data-tower="true"] .result-treasure .section-heading { margin: 0; white-space: nowrap; }
+  .combat-outcome[data-tower="true"] .result-treasure .empty { padding: 3px 8px; border: 0; }
+  .combat-outcome[data-tower="true"] .result-report { padding: 8px 12px; margin-top: 6px; }
+  .combat-outcome[data-tower="true"] .results-actions { margin-top: 8px; }
+}
+@media (min-width: 651px) and (max-height: 374px) {
+  .combat-stage .hunt-aim-hint { display: none; }
+  .combat-stage .battle-field .skill-strip { gap: 3px; }
+  .combat-stage[data-manual-aim="true"] .skill-card { gap: 2px; padding-block: 1px; }
+  .combat-stage[data-manual-aim="true"] .skill-owner .character-sprite { width: 21px; height: 21px; }
+  .combat-warnings { min-height: 36px; }
+}

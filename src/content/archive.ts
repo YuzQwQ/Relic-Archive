@@ -1,0 +1,200 @@
+import { characters } from './characters'
+import { skills } from './skills'
+import type { EnemyDefinition, StageDefinition } from './stages'
+
+export const archiveEnemies: Record<string, EnemyDefinition> = {
+  'rivet-guard': {
+    id: 'rivet-guard', name: '铆钉守卫', description: '铁甲耐物理攻击，会用物防支撑自己的短护盾。',
+    sprite: 'rivet-guard', stats: { maxHp: 1500, attack: 60, defense: 75, resistance: 34, attackSpeed: 0.76 },
+    attack: 'strike', skills: ['rivet-brace'],
+  },
+  'rail-crossbow': {
+    id: 'rail-crossbow', name: '巡线弩机', description: '普攻和远轨矢都瞄准最远的敌人。',
+    sprite: 'rail-crossbow', stats: { maxHp: 760, attack: 73, defense: 32, resistance: 29, attackSpeed: 0.9 },
+    attack: 'ranged-strike', skills: ['rail-bolt'],
+  },
+  'echo-scribe': {
+    id: 'echo-scribe', name: '回响刻录者', description: '沿同路贯穿，并施加可净化的回响刻印，降低命中目标的魔抗。',
+    sprite: 'echo-scribe', stats: { maxHp: 900, attack: 83, defense: 28, resistance: 54, attackSpeed: 0.83 },
+    attack: 'magic-strike', skills: ['echo-stroke'],
+  },
+  'repair-attendant': {
+    id: 'repair-attendant', name: '修复侍从', description: '为生命比例最低的友军修复生命并加上短护盾。',
+    sprite: 'repair-attendant', stats: { maxHp: 920, attack: 47, defense: 38, resistance: 56, attackSpeed: 0.7 },
+    attack: 'strike', skills: ['archive-repair'],
+  },
+  'axle-inspector': {
+    id: 'axle-inspector', name: '轴心巡检官', description: '第 6 秒起每隔 12 秒点名攻击力最高的敌人，并在 5 秒内降低其攻击力。',
+    sprite: 'bosses/axle-inspector', stats: { maxHp: 7000, attack: 144, defense: 72, resistance: 72, attackSpeed: 0.74, effectResistance: 0.15 },
+    footprint: { lanes: 2, depths: 2 }, attack: 'strike',
+    triggers: [{ skill: 'inspect-strongest', when: { at: 6, every: 12 } }],
+  },
+  'archive-regent': {
+    id: 'archive-regent', name: '档案枢机', description: '交替使用同路物理冲击与十字魔法脉冲，生命首次降至 40% 时失稳 8 秒，攻速升高而魔抗降低。',
+    sprite: 'bosses/archive-regent', stats: { maxHp: 15000, attack: 177, defense: 80, resistance: 85, attackSpeed: 0.8, effectResistance: 0.20 },
+    statusImmunities: ['staggered'], footprint: { lanes: 2, depths: 2 }, attack: 'strike',
+    triggers: [
+      { skill: 'regent-impact', when: { at: 6, every: 12 } },
+      { skill: 'regent-pulse', when: { at: 12, every: 12 } },
+      { skill: 'regent-destabilize', when: { hpBelow: 0.4 } },
+    ],
+  },
+}
+
+export const archiveStages: readonly StageDefinition[] = [
+  {
+    id: 'archive-2-1', number: '2-1', name: '封阶入口', kind: 'normal', background: 'archive',
+    description: '苔痕爬过门槛，铆钉守卫和林间怪物堵住了入口。',
+    recommendation: '两路都有重甲，让能造成魔法伤害的队员对准守卫。',
+    enemies: [
+      { enemyId: 'rivet-guard', lane: 0, depth: 0 },
+      { enemyId: 'moss-guard', lane: 1, depth: 0, statScale: 1.65 },
+      { enemyId: 'raider', lane: 2, depth: 1, statScale: 1.60 },
+    ],
+    timeLimit: 60, lootTable: 'archive-cache', forgeDust: 72, requires: ['ruins'],
+    firstClear: [{ type: 'equipment', template: 'vanguard-accessory' }, { type: 'equipment', template: 'ember-head' }],
+  },
+  {
+    id: 'archive-2-2', number: '2-2', name: '巡线长廊', kind: 'normal', background: 'archive',
+    description: '长廊两端传来机簧声。两台弩机越过前排，把弩箭送向最远的入侵者。',
+    recommendation: '让能承伤的队员站在弩机最远处，保护脆弱的输出与治疗。',
+    enemies: [
+      { enemyId: 'rivet-guard', lane: 0, depth: 0 },
+      { enemyId: 'rail-crossbow', lane: 0, depth: 2 },
+      { enemyId: 'raider', lane: 1, depth: 0, statScale: 1.7 },
+      { enemyId: 'rail-crossbow', lane: 2, depth: 2 },
+    ],
+    timeLimit: 60, lootTable: 'archive-cache', forgeDust: 76, requires: ['archive-2-1'],
+    weaponDrops: ['weapon-standard-ranged'],
+    firstClear: [{ type: 'equipment', template: 'vanguard-feet' }, { type: 'equipment', template: 'ember-wrists' }],
+  },
+  {
+    id: 'archive-2-3', number: '2-3', name: '共鸣侧室', kind: 'normal', background: 'archive',
+    description: '刻纹仍沿墙面发亮。上路的刻录者专攻同路，下路弩机则试图越过挡路的前排。',
+    recommendation: '避免把脆弱队员排在同一路，魔抗装备或净化都能应对回响刻印。',
+    enemies: [
+      { enemyId: 'echo-scribe', lane: 0, depth: 2 },
+      { enemyId: 'rivet-guard', lane: 1, depth: 0, statScale: 1.06 },
+      { enemyId: 'rivet-guard', lane: 2, depth: 0, statScale: 0.82 },
+      { enemyId: 'rail-crossbow', lane: 2, depth: 2, statScale: 1.08 },
+    ],
+    timeLimit: 60, lootTable: 'archive-cache', forgeDust: 80, requires: ['archive-2-2'],
+    firstClear: [{ type: 'equipment', template: 'ember-chest' }, { type: 'equipment', template: 'ember-feet' }],
+  },
+  {
+    id: 'archive-2-4', number: '2-4', name: '合页封门', kind: 'elite', background: 'archive',
+    description: '重甲守卫把封门堵在身后，远处的修复侍从正为它补充护盾。',
+    recommendation: '中路盾兵耐打，先用后排技能或跨过前排的普攻击破修复侍从。',
+    enemies: [
+      { enemyId: 'rail-crossbow', lane: 0, depth: 2, statScale: 1.13 },
+      { enemyId: 'rivet-guard', lane: 1, depth: 0, statScale: 1.72, stats: { attack: 86 } },
+      { enemyId: 'repair-attendant', lane: 1, depth: 2, statScale: 1.21 },
+      { enemyId: 'rivet-guard', lane: 2, depth: 0, statScale: 0.94 },
+      { enemyId: 'echo-scribe', lane: 2, depth: 1, statScale: 0.96 },
+    ],
+    timeLimit: 58, lootTable: 'archive-elite-cache', forgeDust: 90, requires: ['archive-2-3'],
+    firstClear: [{ type: 'equipment', template: 'ember-accessory' }, { type: 'resource', resource: 'records', count: 5 }],
+  },
+  {
+    id: 'archive-2-5', number: '2-5', name: '巡检大厅', kind: 'boss', background: 'archive',
+    description: '巡检官封住上、中两路。它遵照反复播报的旧命令，优先点名攻击最高的入侵者。',
+    recommendation: '第 6 秒起每隔 12 秒点名。让主力输出靠近可护援的队员，必要时手动释放净化或治疗。',
+    victoryStory: '巡检台留着同一道封库指令的多份记录，最新一份刚刚送达，发令处仍在回廊深处。',
+    enemies: [
+      { enemyId: 'axle-inspector', lane: 0, depth: 0 },
+      { enemyId: 'rivet-guard', lane: 2, depth: 0, statScale: 1.04 },
+      { enemyId: 'repair-attendant', lane: 2, depth: 2, statScale: 1.07 },
+    ],
+    timeLimit: 60, lootTable: 'archive-inspector-cache', forgeDust: 100, repeatLootOnly: true, requires: ['archive-2-4'],
+    weaponDrops: ['weapon-standard-sword'],
+    firstClear: [
+      { type: 'equipment', template: 'calibration-charm', rarity: 'rare', mainStat: 'effectResistance' },
+      { type: 'equipment', template: 'railsteel-chest', rarity: 'rare', mainStat: 'maxHp' },
+      { type: 'equipment', template: 'railsteel-wrists', rarity: 'rare', mainStat: 'defense' },
+      { type: 'resource', resource: 'records', count: 6 },
+    ],
+  },
+  {
+    id: 'archive-2-6', number: '2-6', name: '错列书架', kind: 'normal', background: 'archive-core',
+    description: '循着封库指令传来的方向下行。错列的书架让守卫身后的弩机和刻录者露在同一深度。',
+    recommendation: `敌方中排聚了三个目标，可以试用${characters.pierce.name}的「${skills.crossfire.name}」或${characters.mage.name}的「${skills.wildfire.name}」。`,
+    enemies: [
+      { enemyId: 'rivet-guard', lane: 0, depth: 0, statScale: 1.05 },
+      { enemyId: 'rail-crossbow', lane: 0, depth: 1, statScale: 1.04 },
+      { enemyId: 'echo-scribe', lane: 1, depth: 1, statScale: 1.08 },
+      { enemyId: 'rivet-guard', lane: 2, depth: 0, statScale: 1.09 },
+      { enemyId: 'rail-crossbow', lane: 2, depth: 1, statScale: 1.04 },
+    ],
+    timeLimit: 65, lootTable: 'archive-cache', forgeDust: 92, requires: ['archive-2-5'],
+    firstClear: [{ type: 'equipment', template: 'vanguard-head' }, { type: 'equipment', template: 'ember-wrists' }],
+  },
+  {
+    id: 'archive-2-7', number: '2-7', name: '回声水槽', kind: 'normal', background: 'archive-core',
+    description: '被水浸没的槽壁回荡着刻录声。两路刻录者夹击，中路的修复侍从会替两翼补血。',
+    recommendation: '分散同路队员，通过雾根、净化或优先击破一翼来减轻魔法压力。',
+    enemies: [
+      { enemyId: 'echo-scribe', lane: 0, depth: 2, statScale: 1.19 },
+      { enemyId: 'rivet-guard', lane: 1, depth: 0, statScale: 1.18 },
+      { enemyId: 'repair-attendant', lane: 1, depth: 2, statScale: 1.18 },
+      { enemyId: 'rivet-guard', lane: 2, depth: 0, statScale: 1.0 },
+      { enemyId: 'echo-scribe', lane: 2, depth: 2, statScale: 1.19 },
+    ],
+    timeLimit: 65, lootTable: 'archive-cache', forgeDust: 96, requires: ['archive-2-6'],
+    firstClear: [{ type: 'equipment', template: 'ember-feet' }, { type: 'resource', resource: 'records', count: 5 }],
+  },
+  {
+    id: 'archive-2-8', number: '2-8', name: '交叉检定', kind: 'elite', background: 'archive-core',
+    description: '重甲守卫拖住上路，两台相邻的弩机同时瞄准离它们最远的队员。',
+    recommendation: `承伤位站上路前排。把${characters.mage.name}等脆弱输出从上路后排移到中路中排，可以避开两台弩机的集中火力。`,
+    enemies: [
+      { enemyId: 'rivet-guard', lane: 0, depth: 0, statScale: 2.02, stats: { attack: 106 } },
+      { enemyId: 'repair-attendant', lane: 0, depth: 2, statScale: 1.2 },
+      { enemyId: 'echo-scribe', lane: 1, depth: 1, statScale: 1.08 },
+      { enemyId: 'rail-crossbow', lane: 2, depth: 1, statScale: 1.26, stats: { attack: 81 } },
+      { enemyId: 'rail-crossbow', lane: 2, depth: 2, statScale: 1.30, stats: { attack: 85 } },
+    ],
+    timeLimit: 62, lootTable: 'starweave-cache', forgeDust: 110, requires: ['archive-2-7'],
+    weaponDrops: ['weapon-standard-polearm'],
+    firstClear: [
+      { type: 'equipment', template: 'ember-head' },
+      { type: 'equipment', template: 'ember-accessory' },
+      { type: 'equipment', template: 'starweave-head', rarity: 'rare', mainStat: 'attack' },
+      { type: 'equipment', template: 'starweave-accessory', rarity: 'rare', mainStat: 'magicDamageBonus' },
+    ],
+  },
+  {
+    id: 'archive-2-9', number: '2-9', name: '末道封印', kind: 'challenge', background: 'archive-core',
+    description: '绕过两翼机列才能抵达核心。中路的修复侍从为两翼续航，刻录者和弩机则从两边施压。',
+    recommendation: `让承伤位站在上路前排，治疗放下路后排。「${skills.mend.name}」能稳住受压最重的队员，后排技能可用来拆除修复侍从。`,
+    enemies: [
+      { enemyId: 'rivet-guard', lane: 0, depth: 0, statScale: 1.56, stats: { maxHp: 2110, attack: 70 } },
+      { enemyId: 'echo-scribe', lane: 0, depth: 1, statScale: 1.19, stats: { maxHp: 950, attack: 66 } },
+      { enemyId: 'repair-attendant', lane: 1, depth: 2, statScale: 1.30 },
+      { enemyId: 'rivet-guard', lane: 2, depth: 0, statScale: 1.56, stats: { maxHp: 2110, attack: 70 } },
+      { enemyId: 'echo-scribe', lane: 2, depth: 1, statScale: 1.20, stats: { maxHp: 950, attack: 57 } },
+      { enemyId: 'rail-crossbow', lane: 2, depth: 2, statScale: 1.16, stats: { maxHp: 900, attack: 70 } },
+    ],
+    timeLimit: 60, lootTable: 'archive-elite-cache', forgeDust: 120, requires: ['archive-2-8'],
+    firstClear: [{ type: 'equipment', template: 'ember-chest' }, { type: 'equipment', template: 'ember-wrists' }],
+  },
+  {
+    id: 'archive-2-10', number: '2-10', name: '封存核心', kind: 'boss', background: 'archive-core',
+    description: '档案枢机仍在复写封库指令。修复侍从为它续航，刻录者沿中路削弱敌军魔抗。',
+    recommendation: `让承伤位站中路前排，${characters.healer.name}站下路后排并携带「${skills.mend.name}」。枢机生命降至 40% 会失稳 8 秒，可留魔法技能集火。`,
+    victoryStory: '封库指令终于停止。冒险团取回封存目录，其中标着另一处遗迹的位置。',
+    enemies: [
+      { enemyId: 'repair-attendant', lane: 0, depth: 2, statScale: 1.20 },
+      { enemyId: 'archive-regent', lane: 1, depth: 0 },
+      { enemyId: 'echo-scribe', lane: 1, depth: 2, statScale: 1.16 },
+    ],
+    timeLimit: 70, lootTable: 'archive-core-cache', forgeDust: 140, requires: ['archive-2-9'],
+    weaponDrops: ['weapon-standard-catalyst'],
+    firstClear: [
+      { type: 'resource', resource: 'sealed-catalogue', count: 1 },
+      { type: 'equipment', template: 'ember-accessory' },
+      { type: 'equipment', template: 'echo-chest', rarity: 'rare', mainStat: 'maxHp' },
+      { type: 'equipment', template: 'echo-feet', rarity: 'rare', mainStat: 'energyRecharge' },
+      { type: 'equipment', template: 'echo-accessory', rarity: 'rare', mainStat: 'effectHit' },
+    ],
+  },
+]

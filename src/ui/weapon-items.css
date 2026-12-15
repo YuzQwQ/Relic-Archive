@@ -1,0 +1,48 @@
+.weapon-icon {
+  flex-shrink: 0;
+  color: var(--equipment-ink, var(--muted));
+}
+
+.weapon-detail-card .equipment-detail-header .weapon-icon {
+  box-sizing: content-box;
+  padding: 4px;
+  border: 1px solid var(--equipment-line, var(--line));
+  border-radius: 6px;
+  background: var(--equipment-fill);
+}
+
+.inventory-tabs {
+  margin-bottom: 8px;
+}
+
+.weapon-inventory-card {
+  display: grid;
+  gap: 10px;
+}
+
+.weapon-inventory-card .equipment-detail-card {
+  width: 100%;
+}
+
+.weapon-workshop-material {
+  margin-top: 12px;
+}
+
+.weapon-refinement-preview .forge-preview-level {
+  grid-column: 1 / -1;
+}
+
+.weapon-refinement-effects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.weapon-refinement-effects dt {
+  color: var(--gold);
+}
+
+.weapon-refinement-effects dd {
+  margin: 2px 0 0;
+}

@@ -1,0 +1,123 @@
+.battle-stats {
+  --battle-stats-accent: #e2ab86;
+  min-width: 0;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.battle-stats[data-metric="taken"] { --battle-stats-accent: #9abacb; }
+.battle-stats[data-metric="healing"] { --battle-stats-accent: #afd49a; }
+
+.battle-stats-header,
+.battle-stats-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.battle-stats-header > h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.battle-stats-header > h2 > svg { color: var(--gold); }
+.battle-stats-header > span { color: var(--muted); font-size: 10px; white-space: nowrap; }
+
+.battle-stats-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+}
+
+.battle-stats-switcher > button {
+  white-space: nowrap;
+  min-height: 32px;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.battle-stats-switcher > button:hover {
+  background: var(--subpanel);
+  color: var(--primary);
+}
+
+.battle-stats-switcher > button[aria-pressed="true"] {
+  border-color: var(--strong-line);
+  background: var(--subpanel);
+  color: var(--battle-stats-accent);
+}
+
+.battle-stats-switcher > button:focus-visible { outline-offset: -2px; }
+
+.battle-stats-rows {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.battle-stats-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  grid-template-rows: auto 4px;
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
+  padding: 4px 6px 5px;
+  background: var(--subpanel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.battle-stats-avatar { grid-row: 1 / 3; width: 32px; height: 32px; }
+.battle-stats-name { font-size: 12px; font-weight: 600; }
+.battle-stats-defeated { display: inline-block; margin-inline-start: 4px; color: var(--danger); font-size: 10px; font-weight: normal; }
+.battle-stats-row[data-defeated="true"] > .battle-stats-avatar { filter: grayscale(1); opacity: .55; }
+.battle-stats-row[data-defeated="true"] > .battle-stats-name { color: var(--muted); }
+
+.battle-stats-amount,
+.battle-stats-total > strong {
+  color: var(--battle-stats-accent);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.battle-stats-meter {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  height: 4px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.battle-stats-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--battle-stats-accent);
+  opacity: .65;
+}
+
+.battle-stats-total {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}

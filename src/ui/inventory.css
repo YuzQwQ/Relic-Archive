@@ -1,0 +1,58 @@
+.inventory-switch { display: flex; gap: 6px; }
+.inventory-switch button { padding: 10px 18px; border: 1px solid var(--line); color: var(--muted); background: #102127; font-size: 14px; }
+.inventory-switch button b { margin-left: 4px; }
+.inventory-switch button:hover { border-color: var(--gold); }
+.inventory-switch button[aria-pressed=true] { color: var(--gold); border-color: #cfac69; background: linear-gradient(#56482f, #362918); box-shadow: inset 0 -2px #b78f47; }
+.inventory-layout {
+  --bag-height: clamp(435px, calc(100svh - var(--hud-h) - var(--dock-h) - 126px), 670px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(330px, 1fr);
+  gap: 16px;
+}
+.inventory-layout .panel { display: flex; flex-direction: column; height: var(--bag-height); padding: 16px; }
+.inventory-layout .inventory-bag:only-child { grid-column: 1 / -1; }
+.inventory-bag .controls { margin-bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.inventory-bag .controls:has(label:nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.inventory-bag .field { display: flex; align-items: center; }
+.inventory-bag select { flex: 1; width: 0; color: var(--primary); }
+.inventory-count { display: flex; align-items: center; gap: 12px; margin: 16px 0 10px; color: var(--gold); font-size: 13px; }
+.inventory-count span { display: flex; flex: 1; align-items: center; gap: 12px; font: bold 18px var(--display); letter-spacing: .1em; }
+.inventory-count span::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg,#aa8c53,#7d784c55); }
+.inventory-slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  gap: 10px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 5px;
+  align-content: start;
+}
+.inventory-slots .loadout-grid-empty { background: #081b2299; border-color: #314747; box-shadow: inset 0 3px 9px #05131777; }
+.inventory-slots .loadout-item > :is(img.pixel, svg.weapon-icon) { width: min(78%, 84px); height: auto; }
+.inventory-inspect .inventory-item { flex: 1; overflow: auto; scrollbar-width: thin; }
+.inventory-inspect .equipment-detail-card { padding: 0 6px 12px; font-size: 14px; }
+.inventory-inspect .equipment-detail-header { padding: 10px; gap: 14px; background: linear-gradient(110deg,var(--equipment-fill),transparent); border-left: 3px solid var(--equipment-line); }
+.inventory-inspect .equipment-detail-header img.pixel { width: 72px; height: 72px; background: none; border: none; }
+.inventory-inspect .equipment-detail-header strong { font-size: 19px; }
+.inventory-inspect .equipment-detail-label, .inventory-inspect .equipment-detail-header div > span { color: var(--muted); font-size: 12px; }
+.inventory-inspect .equipment-detail-section { border-color: var(--line); margin-top: 13px; padding-top: 10px; }
+.inventory-inspect .equipment-detail-main { font-size: 18px; }
+.inventory-inspect > .inline { border-top: 1px solid #766848; padding-top: 12px; }
+.inventory-inspect > .inline button:last-child { margin-left: auto; }
+@media (max-width: 1080px) {
+  .inventory-bag .field { display: grid; }
+  .inventory-bag select { width: 100%; padding-inline: 5px; }
+}
+@media (max-width: 810px) {
+  .inventory-layout { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .inventory-switch button { padding: 8px; font-size: 12px; }
+  .inventory-layout .panel { height: auto; padding: 12px; }
+  .inventory-slots { grid-template-columns: repeat(4,minmax(0,1fr)); max-height: min(46vw, 240px); gap: 7px; }
+  .inventory-bag .controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .inventory-bag .field { display: flex; }
+  .inventory-bag select { width: 0; }
+  .inventory-bag .controls:has(label:nth-child(6)) .field { display: grid; }
+  .inventory-bag .controls:has(label:nth-child(6)) select { width: 100%; }
+  .inventory-inspect .equipment-detail-header img.pixel { width: 54px; height: 54px; }
+}

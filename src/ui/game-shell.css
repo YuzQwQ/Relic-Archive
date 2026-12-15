@@ -1,0 +1,242 @@
+.app-shell {
+  min-height: 100dvh;
+  background: var(--bg);
+}
+.app-shell:has(> .game-dock) { padding-bottom: var(--dock-h); }
+.app-shell:has(> .game-dock):not([data-page=adventure], [data-page=tower]) {
+  background: linear-gradient(115deg, #071a20ec, #0a1925d9 60%, #071321eb), var(--scenery, url('/assets/maps/forest.png')) center / cover fixed;
+}
+.app-shell[data-page=recruitment], .app-shell[data-page=inventory] {
+  --scenery: url('/assets/maps/archive.png');
+}
+.app-shell:has(.hunt-board[data-chapter=archive]) { --scenery: url('/assets/maps/archive.png'); }
+.app-shell:has(.hunt-board[data-chapter=crystal]) { --scenery: url('/assets/maps/crystal.png'); }
+.app-shell:has(.hunt-board[data-chapter=railway]) { --scenery: url('/assets/maps/railway.png'); }
+.app-shell:has(.hunt-board[data-chapter=harbor]) { --scenery: url('/assets/maps/harbor.png'); }
+.game-hud + .content {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vh, 32px) 3vw;
+}
+[data-page=adventure] .content { max-width: none; padding: 0; }
+[data-page=settings] .content { max-width: 780px; }
+[data-page=inventory] .content, [data-page=hunting] .content { max-width: 1240px; }
+.game-hud {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  height: var(--hud-h);
+  gap: clamp(12px, 1.45vw, 27px);
+  padding: 0 2.4vw;
+  background: linear-gradient(180deg, #172e32, #102127 75%, #0b191e);
+  border-bottom: 2px solid #bc995b;
+  box-shadow: inset 0 -3px #091416, inset 0 -4px #b5a96b40, 0 2px #091418, 0 3px 12px #0616186b;
+  user-select: none;
+}
+.game-title, .guild, .currency, .hud-tool {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+}
+.game-title { gap: 10px; color: #ffedbd; text-shadow: 0 2px 0 #040e15; }
+.game-title img {
+  width: clamp(44px, 5.6vh, 56px);
+  filter: drop-shadow(0 3px 1px #090e13);
+}
+.game-title strong {
+  display: block;
+  font: 900 clamp(21px, 2.8vh, 28px)/1.1 var(--display);
+  letter-spacing: .09em;
+  -webkit-text-stroke: .55px;
+}
+.game-title small {
+  display: block;
+  font: 600 10px/1.1 Georgia, serif;
+  letter-spacing: .19em;
+  color: #e0be78;
+  margin-top: 4px;
+}
+.guild {
+  position: relative;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  padding-left: clamp(15px, 1.5vw, 30px);
+}
+.guild::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(transparent, #d5ae6d, transparent);
+}
+.guild b { margin-left: 10px; font: bold 17px/1 Georgia, serif; color: var(--gold); }
+.guild-xp {
+  width: 100%;
+  height: 5px;
+  background: #061317;
+  box-shadow: 0 0 0 1px #435355;
+  transform: skewX(-22deg);
+}
+.guild-xp i { display: block; height: 100%; background: #7edbbb; }
+.currencies { margin-left: auto; display: flex; gap: clamp(12px, 1.6vw, 29px); }
+.currency {
+  gap: 7px;
+  background: #08161adc;
+  border: 1px solid #485551;
+  box-shadow: inset 0 2px 4px #0006;
+  padding-right: 14px;
+  height: 30px;
+  min-width: 125px;
+  color: var(--muted);
+  font-size: 12px;
+  border-radius: 3px;
+}
+.currency img { width: 33px; margin-left: -9px; filter: drop-shadow(0 2px 1px #030709); }
+.currency b { color: #fff1ca; font: 700 17px/1 Georgia, serif; margin-left: auto; }
+.hud-tool { color: #edd5a5; min-height: 38px; min-width: 33px; justify-content: center; }
+.hud-tool svg { width: 23px; height: 23px; filter: drop-shadow(0 2px #090f12); }
+.hud-tool:hover, .hud-tool[aria-current], .guild:hover, .game-title:hover { filter: brightness(1.3); }
+.game-dock {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  border-top: 2px solid #d6b470;
+  height: var(--dock-h);
+  user-select: none;
+  background: radial-gradient(ellipse at 50% 0, #24434a, transparent 80%), linear-gradient(#10232a, #0a161d);
+  box-shadow: inset 0 3px #0a171c, inset 0 4px #827550, inset 0 -4px #091318, 0 -2px #151812, 0 -8px 24px #030c165e;
+}
+.game-dock::before, .game-dock::after {
+  content: "";
+  width: min(12%, 200px);
+  align-self: center;
+  height: 14px;
+  margin-inline: 3vw;
+  opacity: .85;
+  background: linear-gradient(90deg, transparent, #c5a666);
+  clip-path: polygon(0 45%, 83% 45%, 88% 12%, 91% 45%, 95% 45%, 97% 0, 100% 50%, 97% 100%, 95% 55%, 91% 55%, 88% 88%, 83% 55%, 0 55%);
+}
+.game-dock::after { transform: scaleX(-1); }
+.dock-item {
+  position: relative;
+  background: transparent;
+  color: #e4dcc5;
+  min-width: 0;
+  flex: 0 1 clamp(110px, 10.4vw, 181px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  font-size: clamp(14px, 1.75vh, 18px);
+  font-weight: 650;
+  letter-spacing: .15em;
+  text-indent: .15em;
+  text-shadow: 0 2px #050a0d;
+  transition: color .16s, background-color .16s;
+}
+.dock-item::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  height: 68%;
+  width: 1px;
+  background: linear-gradient(transparent, #b9935488, transparent);
+}
+.dock-item:last-child::before { display: none; }
+.dock-item img {
+  width: clamp(42px, 5.4vh, 54px);
+  filter: drop-shadow(0 3px #060d13aa);
+  transition: transform .18s ease-out;
+}
+.dock-item:hover, .dock-item[aria-current] { color: #ffe291; background-color: #fff2cf0b; }
+.dock-item:hover img { transform: translateY(-3px); }
+.dock-item[aria-current] {
+  background: radial-gradient(ellipse at top, #f9c35668, transparent 79%), linear-gradient(#f3aa3621, transparent);
+  box-shadow: inset 0 3px #ffe197, inset 0 6px #d4993291;
+}
+.dock-item[aria-current]::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+  border: 2px solid #ffdb85;
+  box-shadow: 0 0 0 2px #513921, 0 0 12px #ffbd45;
+  background: #b77931;
+}
+.dock-item[aria-current] img { filter: drop-shadow(0 2px #070d16) drop-shadow(0 0 7px #ffcb5b6b); }
+.btn:not(:disabled):active, .dock-item:active img { transform: translateY(2px); }
+.btn-quiet { box-shadow: none; }
+.page-heading h1 {
+  font-size: clamp(28px, 2.5vw, 40px);
+  text-shadow: 0 3px 4px #0009;
+  color: #ffedc2;
+}
+.page-heading h1::before {
+  content: "";
+  display: inline-block;
+  vertical-align: .18em;
+  width: .29em;
+  height: .29em;
+  border: 1px solid #9d7947;
+  background: #ffde91;
+  margin-inline: .14em .52em;
+  box-shadow: 0 0 0 3px #101d22, 0 0 0 4px #e3b566;
+  rotate: 45deg;
+}
+@media (max-width: 930px) {
+  .currency span, .game-dock::before, .game-dock::after { display: none; }
+  .currency { min-width: 64px; padding-right: 9px; }
+}
+@media (max-width: 700px), (max-height: 600px) {
+  :root { --hud-h: 52px; --dock-h: 65px; }
+  .game-hud { padding-inline: 12px; gap: 10px; }
+  .game-title { gap: 5px; }
+  .game-title strong { font-size: 18px; }
+  .game-title small { font-size: 8px; }
+  .game-title img, .dock-item img { width: 34px; }
+  .dock-item { font-size: 12px; gap: 1px; }
+  .game-hud + .content:not(:has(.expedition)) { padding: 14px 11px; }
+  .currency { font-size: 11px; min-width: 43px; height: 24px; padding-right: 6px; gap: 4px; }
+  .currency img { width: 25px; }
+  .currency b { font-size: 14px; }
+  .hud-tool { min-width: 30px; }
+  .hud-tool svg { width: 21px; }
+}
+@media (max-width: 600px) {
+  .fullscreen, .guild { display: none; }
+}
+@media (max-width: 470px) {
+  .game-title { flex-shrink: 0; }
+  .game-title span { display: none; }
+  .guild { display: flex; padding-left: 0; font-size: 0; }
+  .guild::before { display: none; }
+  .guild b { margin-left: 0; font-size: 14px; }
+  .currencies { gap: 10px; }
+}
+@media (max-width: 370px) {
+  .guild { display: none; }
+}
+@media (max-height: 610px) and (min-width: 540px) and (orientation: landscape) {
+  .app-shell[data-page=adventure] { --dock-h: 45px; --hud-h: 39px; }
+  [data-page=adventure] .game-title img, [data-page=adventure] .dock-item img { width: 28px; }
+  [data-page=adventure] .dock-item { flex-direction: row; gap: 6px; }
+  [data-page=adventure] .game-title small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,238 @@
+.hunt-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hunt-option {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 82px;
+  padding: 9px clamp(7px, 1vw, 14px);
+  border: 1px solid var(--strong-line);
+  border-radius: 3px;
+  background: #0b1a20;
+  text-align: left;
+  box-shadow: inset 0 0 0 3px #0711128c, 0 3px 6px #02080d99;
+}
+
+.hunt-option-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .36;
+  z-index: -2;
+}
+.hunt-option::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #08151b91 65%);
+  z-index: -1;
+}
+.hunt-option:not(:disabled):hover { border-color: var(--gold); filter: brightness(1.18); }
+.hunt-option:disabled:not([aria-pressed="true"]) { opacity: .6; }
+.hunt-option[data-locked="true"]:not([aria-pressed="true"]) img { filter: grayscale(.9) brightness(.72); }
+.hunt-option[aria-pressed="true"] {
+  background: #514023;
+  border-color: #ffd689;
+  box-shadow: inset 0 0 0 3px #daa34763, inset 0 -3px var(--gold), 0 0 12px #ffc34525;
+}
+.hunt-option[aria-pressed="true"] strong { color: #ffe29e; }
+.hunt-option > svg { position: absolute; top: 6px; right: 6px; color: var(--green); }
+.hunt-option[data-locked="true"] > svg { color: #ede4bb; }
+
+.hunt-option-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--gold);
+}
+
+.hunt-option-icon img { width: clamp(38px, 4vw, 56px); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 3px 2px #04111d); }
+.hunt-option-label { text-shadow: 0 2px 3px #050b13; white-space: nowrap; }
+.hunt-option-label strong { display: block; font: bold clamp(16px, 1.4vw, 21px)/1.35 var(--display); }
+.hunt-option-label small { display: block; margin-bottom: 4px; color: #d4dfd9; font-size: 11px; }
+
+.hunt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(252px, 1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+.hunt-encounter { padding: 0; }
+.hunt-encounter .hunt-landscape { aspect-ratio: auto; min-height: clamp(170px, 24vh, 280px); border-bottom: 1px solid #977544; }
+.hunt-encounter .hunt-landscape::after {
+  background: linear-gradient(90deg, #071821ce, #08151769 46%, transparent), linear-gradient(0deg, #09181df2, transparent 65%);
+}
+
+.hunt-encounter .hunt-lettering { width: 66%; padding: 18px; }
+.hunt-encounter .hunt-landscape { flex: 1; }
+.hunt-landscape .hero-art { filter: brightness(.85); object-position: center 44%; }
+.hunt-lettering .gilded-label { font-size: 14px; gap: 8px; justify-content: start; margin-bottom: 8px; }
+.hunt-lettering .gilded-label::before { display: none; }
+.hunt-lettering .gilded-label::after { width: 3em; }
+.hunt-lettering p { text-shadow: 0 1px 4px #000; color: #f6f6e7; }
+.hunt-boss {
+  position: absolute;
+  right: 4%;
+  width: 32%;
+  height: 80%;
+  bottom: 10%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 3px #040c16c9) drop-shadow(0 0 18px #ffdd8680);
+}
+.hunt-rewards { display: flex; flex-direction: column; gap: 12px; }
+.hunt-reward-footer { flex: 1; align-content: end; }
+.hunt-brief { padding: 15px 18px 17px; }
+
+.hunt-encounter .hunt-strategy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border: 1px solid #5b5133;
+  border-radius: 7px;
+  background: #322d1f;
+  color: #eee0ac;
+}
+
+.hunt-strategy svg { flex: 0 0 auto; margin-top: 2px; }
+.hunt-strategy strong { display: block; color: var(--gold); }
+.hunt-tactics-toggle { display: none; }
+.hunt-enemies { margin-top: 16px; }
+.hunt-enemies h3 { margin-bottom: 6px; color: #dbdfcb; font-size: 13px; font-weight: 650; }
+.hunt-enemies ul { margin: 0; padding: 0; list-style: none; }
+.hunt-enemies li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.hunt-enemies li img { object-fit: contain; }
+.hunt-enemies li p { margin: 0; }
+.hunt-enemies small { margin-inline-start: 5px; color: var(--muted); font-size: 11px; }
+.hunt-enemies .hunt-enemy-note { font-size: 11px; color: var(--muted); }
+
+.hunt-rewards { border-color: var(--strong-line); }
+.hunt-pending {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 9px;
+  border: 1px solid #645539;
+  border-radius: 7px;
+  background: #352e20;
+  color: #edda9e;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.hunt-pending svg { flex: 0 0 auto; color: var(--gold); }
+.hunt-rewards .field select { width: 100%; color: var(--primary); }
+.hunt-reward-footer { display: grid; gap: 9px; }
+.hunt-earnings, .hunt-lock { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.hunt-earnings svg, .hunt-lock svg { flex: 0 0 auto; color: var(--gold); }
+.hunt-lock { color: #e6d7a4; }
+.hunt-start { width: 100%; min-height: 43px; }
+
+@media (min-width: 851px) and (max-height: 900px) {
+  .hunt-option { min-height: 64px; padding: 5px 10px; }
+  .hunt-options { margin-bottom: 12px; }
+  .hunt-enemies { margin-top: 10px; }
+  .hunt-enemies h3 { margin-bottom: 3px; }
+  .hunt-enemies li { padding-block: 4px; }
+  .hunt-brief { padding: 10px 15px; }
+  .hunt-encounter .hunt-strategy { padding: 6px 9px; margin-top: 8px; }
+  .hunt-rewards .section-heading { margin-bottom: 0; }
+  .hunt-layout .hunt-rewards { padding: 14px; }
+  .hunt-rewards { gap: 9px; }
+  .hunt-rewards .set-drop-gear { margin-block: 8px; }
+  .hunt-encounter .hunt-landscape { min-height: 145px; }
+  .hunt-encounter .hunt-lettering { padding-block: 12px; }
+  .hunt-encounter h2 { font-size: 30px; }
+}
+@media (max-width: 1220px) {
+  .hunt-option-label small { display: none; }
+  .hunt-option { gap: 7px; min-height: 62px; }
+}
+@media (max-width: 970px) {
+  .hunt-option { flex-direction: column; gap: 4px; padding: 6px 1px; }
+  .hunt-options { gap: 6px; margin-bottom: 10px; }
+  .hunt-option-label strong { font-size: 14px; }
+}
+@media (max-width: 790px) {
+  .hunt-layout { gap: 10px; }
+}
+
+@media (max-width: 650px) {
+  .hunt-board .page-heading { margin-bottom: 10px; }
+  .hunt-layout { grid-template-columns: minmax(0, 1fr); }
+  .hunt-options { gap: 4px; }
+  .hunt-option > svg { top: 2px; right: 2px; width: 11px; height: 11px; }
+  .hunt-option-icon img { width: 34px; }
+  .hunt-option-label strong { font-size: clamp(11px, 3.3vw, 14px); }
+  .hunt-encounter .hunt-landscape { min-height: 135px; }
+  .hunt-encounter .hunt-lettering { padding: 11px 12px; }
+  .hunt-lettering .gilded-label { font-size: 12px; letter-spacing: .03em; }
+  .hunt-lettering .gilded-label::after { display: none; }
+  .hunt-landscape .hunt-lettering p { font-size: 12px; }
+  .hunt-brief { padding: 10px 12px; }
+  .hunt-tactics-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 9px;
+    padding: 9px;
+    color: var(--gold);
+    background: #322d1f;
+    border: 1px solid #695b38;
+    font-size: 13px;
+  }
+  .hunt-tactics-toggle span { margin-left: auto; font-size: 12px; }
+  .hunt-tactics-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+  .hunt-tactics-toggle[aria-expanded=false] + #hunt-tactics,
+  .hunt-strategy strong, .hunt-strategy svg { display: none; }
+  .hunt-encounter .hunt-strategy { border: none; background: transparent; padding: 0; }
+  .hunt-rewards {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 9px 16px;
+  }
+  .hunt-rewards .section-heading, .hunt-pending { margin: 0; }
+  .hunt-rewards .section-heading h2 { font-size: 15px; }
+  .hunt-rewards .field { grid-area: 1 / 2; }
+  .hunt-rewards .field span, .hunt-rewards .set-drop-heading { display: none; }
+  .hunt-rewards .set-drop-preview, .hunt-reward-footer, .hunt-pending { grid-column: 1 / -1; }
+  .hunt-rewards .set-drop-preview { padding: 9px; }
+  .hunt-rewards .set-drop-preview > p { margin-top: 0; }
+  .hunt-rewards .set-drop-gear { margin: 8px 0; }
+  .hunt-rewards .set-drop-bonuses > div { padding: 4px 0; }
+  .hunt-reward-footer { grid-template-columns: auto 1fr; align-items: center; gap: 6px 12px; }
+  .hunt-lock { grid-row: 1; grid-column: 1 / -1; }
+}
+@media (max-width: 510px) {
+  .hunt-options { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .hunt-option { flex-direction: row; min-height: 46px; padding: 4px; justify-content: center; }
+  .hunt-option-icon img { width: 28px; }
+  .hunt-layout .hunt-rewards { padding: 10px; gap: 6px 12px; }
+  .hunt-rewards .set-drop-gear { margin: 5px 0; }
+  .hunt-rewards .set-drop-gear li { grid-template-columns: auto auto; justify-content: center; }
+  .hunt-rewards .set-drop-gear li img { width: 23px; height: 23px; }
+  .hunt-rewards .set-drop-gear li > svg { top: 0; right: 0; width: 10px; height: 10px; }
+}
